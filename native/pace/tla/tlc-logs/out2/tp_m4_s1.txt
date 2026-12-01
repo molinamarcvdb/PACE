@@ -1,0 +1,252 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 1 and seed 8389459198981217937 with 2 workers on 28 cores with 36409MB heap and 64MB offheap memory [pid: 3737938] (Linux 5.14.0-503.26.1.el9_5.x86_64 amd64, Red Hat, Inc. 17.0.21 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file <project>/tla/PaceTwoPhase.tla
+Parsing file <project>/tla/PaceCommon.tla
+Parsing file /tmp/Integers.tla
+Parsing file /tmp/Sequences.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/TLC.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module PaceCommon
+Semantic processing of module PaceTwoPhase
+Starting... (2026-11-30 19:02:41)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-30 19:02:42.
+Progress(11) at 2026-11-30 19:02:45: 211,442 states generated (211,442 s/min), 55,451 distinct states found (55,451 ds/min), 32,514 states left on queue.
+Error: Invariant CertSignersKeepUpdate is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ commitVotes = {}
+/\ prepVotes = {}
+/\ view = (h1 :> 0 @@ h2 :> 0 @@ h3 :> 0)
+/\ opened = {}
+/\ hist = (h1 :> <<>> @@ h2 :> <<>> @@ h3 :> <<>>)
+/\ lockView = (h1 :> -1 @@ h2 :> -1 @@ h3 :> -1)
+
+State 2: <Next line 175, col 12 to line 175, col 89 of module PaceTwoPhase>
+/\ commitVotes = {}
+/\ prepVotes = {[view |-> 0, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]]}
+/\ view = (h1 :> 0 @@ h2 :> 0 @@ h3 :> 0)
+/\ opened = {}
+/\ hist = (h1 :> <<>> @@ h2 :> <<>> @@ h3 :> <<>>)
+/\ lockView = (h1 :> -1 @@ h2 :> -1 @@ h3 :> -1)
+
+State 3: <Next line 175, col 12 to line 175, col 89 of module PaceTwoPhase>
+/\ commitVotes = {}
+/\ prepVotes = { [view |-> 0, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 1, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v2]] }
+/\ view = (h1 :> 1 @@ h2 :> 0 @@ h3 :> 0)
+/\ opened = {}
+/\ hist = (h1 :> <<>> @@ h2 :> <<>> @@ h3 :> <<>>)
+/\ lockView = (h1 :> -1 @@ h2 :> -1 @@ h3 :> -1)
+
+State 4: <Next line 175, col 12 to line 175, col 89 of module PaceTwoPhase>
+/\ commitVotes = {}
+/\ prepVotes = { [view |-> 0, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 1, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 2, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]] }
+/\ view = (h1 :> 2 @@ h2 :> 0 @@ h3 :> 0)
+/\ opened = {}
+/\ hist = (h1 :> <<>> @@ h2 :> <<>> @@ h3 :> <<>>)
+/\ lockView = (h1 :> -1 @@ h2 :> -1 @@ h3 :> -1)
+
+State 5: <Next line 175, col 12 to line 175, col 89 of module PaceTwoPhase>
+/\ commitVotes = {}
+/\ prepVotes = { [view |-> 0, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 0, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 1, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 2, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]] }
+/\ view = (h1 :> 2 @@ h2 :> 0 @@ h3 :> 0)
+/\ opened = {}
+/\ hist = (h1 :> <<>> @@ h2 :> <<>> @@ h3 :> <<>>)
+/\ lockView = (h1 :> -1 @@ h2 :> -1 @@ h3 :> -1)
+
+State 6: <Next line 175, col 12 to line 175, col 89 of module PaceTwoPhase>
+/\ commitVotes = {}
+/\ prepVotes = { [view |-> 0, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 0, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 1, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 1, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 2, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]] }
+/\ view = (h1 :> 2 @@ h2 :> 1 @@ h3 :> 0)
+/\ opened = {}
+/\ hist = (h1 :> <<>> @@ h2 :> <<>> @@ h3 :> <<>>)
+/\ lockView = (h1 :> -1 @@ h2 :> -1 @@ h3 :> -1)
+
+State 7: <Next line 175, col 12 to line 175, col 89 of module PaceTwoPhase>
+/\ commitVotes = {}
+/\ prepVotes = { [view |-> 0, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 0, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 1, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 1, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 2, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 2, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v1]] }
+/\ view = (h1 :> 2 @@ h2 :> 2 @@ h3 :> 0)
+/\ opened = {}
+/\ hist = (h1 :> <<>> @@ h2 :> <<>> @@ h3 :> <<>>)
+/\ lockView = (h1 :> -1 @@ h2 :> -1 @@ h3 :> -1)
+
+State 8: <Next line 175, col 12 to line 175, col 89 of module PaceTwoPhase>
+/\ commitVotes = { [ view |-> 2,
+    mem |-> h1,
+    rec |-> [pred |-> <<>>, val |-> v1],
+    saved |-> TRUE,
+    fresh |-> TRUE ] }
+/\ prepVotes = { [view |-> 0, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 0, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 1, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 1, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 2, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 2, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v1]] }
+/\ view = (h1 :> 2 @@ h2 :> 2 @@ h3 :> 0)
+/\ opened = {}
+/\ hist = (h1 :> <<v1>> @@ h2 :> <<>> @@ h3 :> <<>>)
+/\ lockView = (h1 :> 2 @@ h2 :> -1 @@ h3 :> -1)
+
+State 9: <Next line 175, col 12 to line 175, col 89 of module PaceTwoPhase>
+/\ commitVotes = { [ view |-> 2,
+    mem |-> h1,
+    rec |-> [pred |-> <<>>, val |-> v1],
+    saved |-> TRUE,
+    fresh |-> TRUE ],
+  [ view |-> 2,
+    mem |-> h2,
+    rec |-> [pred |-> <<>>, val |-> v1],
+    saved |-> TRUE,
+    fresh |-> TRUE ] }
+/\ prepVotes = { [view |-> 0, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 0, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 1, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 1, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 2, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 2, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v1]] }
+/\ view = (h1 :> 2 @@ h2 :> 2 @@ h3 :> 0)
+/\ opened = {}
+/\ hist = (h1 :> <<v1>> @@ h2 :> <<v1>> @@ h3 :> <<>>)
+/\ lockView = (h1 :> 2 @@ h2 :> 2 @@ h3 :> -1)
+
+State 10: <Next line 178, col 12 to line 178, col 49 of module PaceTwoPhase>
+/\ commitVotes = { [ view |-> 2,
+    mem |-> h1,
+    rec |-> [pred |-> <<>>, val |-> v1],
+    saved |-> TRUE,
+    fresh |-> TRUE ],
+  [ view |-> 2,
+    mem |-> h2,
+    rec |-> [pred |-> <<>>, val |-> v1],
+    saved |-> TRUE,
+    fresh |-> TRUE ] }
+/\ prepVotes = { [view |-> 0, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 0, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 1, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 1, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 2, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 2, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v1]] }
+/\ view = (h1 :> 0 @@ h2 :> 2 @@ h3 :> 0)
+/\ opened = {[pred |-> <<>>, val |-> v1]}
+/\ hist = (h1 :> <<v1>> @@ h2 :> <<v1>> @@ h3 :> <<>>)
+/\ lockView = (h1 :> -1 @@ h2 :> 2 @@ h3 :> -1)
+
+State 11: <Next line 176, col 12 to line 176, col 68 of module PaceTwoPhase>
+/\ commitVotes = { [ view |-> 0,
+    mem |-> h1,
+    rec |-> [pred |-> <<>>, val |-> v1],
+    saved |-> TRUE,
+    fresh |-> FALSE ],
+  [ view |-> 2,
+    mem |-> h1,
+    rec |-> [pred |-> <<>>, val |-> v1],
+    saved |-> TRUE,
+    fresh |-> TRUE ],
+  [ view |-> 2,
+    mem |-> h2,
+    rec |-> [pred |-> <<>>, val |-> v1],
+    saved |-> TRUE,
+    fresh |-> TRUE ] }
+/\ prepVotes = { [view |-> 0, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 0, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 1, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 1, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 2, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 2, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v1]] }
+/\ view = (h1 :> 0 @@ h2 :> 2 @@ h3 :> 0)
+/\ opened = {[pred |-> <<>>, val |-> v1]}
+/\ hist = (h1 :> <<v1>> @@ h2 :> <<v1>> @@ h3 :> <<>>)
+/\ lockView = (h1 :> -1 @@ h2 :> 2 @@ h3 :> -1)
+
+State 12: <Next line 175, col 12 to line 175, col 89 of module PaceTwoPhase>
+/\ commitVotes = { [ view |-> 0,
+    mem |-> h1,
+    rec |-> [pred |-> <<>>, val |-> v1],
+    saved |-> TRUE,
+    fresh |-> FALSE ],
+  [ view |-> 0,
+    mem |-> h3,
+    rec |-> [pred |-> <<>>, val |-> v1],
+    saved |-> TRUE,
+    fresh |-> TRUE ],
+  [ view |-> 2,
+    mem |-> h1,
+    rec |-> [pred |-> <<>>, val |-> v1],
+    saved |-> TRUE,
+    fresh |-> TRUE ],
+  [ view |-> 2,
+    mem |-> h2,
+    rec |-> [pred |-> <<>>, val |-> v1],
+    saved |-> TRUE,
+    fresh |-> TRUE ] }
+/\ prepVotes = { [view |-> 0, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 0, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 1, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 1, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 2, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 2, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v1]] }
+/\ view = (h1 :> 0 @@ h2 :> 2 @@ h3 :> 0)
+/\ opened = {[pred |-> <<>>, val |-> v1]}
+/\ hist = (h1 :> <<v1>> @@ h2 :> <<v1>> @@ h3 :> <<v1>>)
+/\ lockView = (h1 :> -1 @@ h2 :> 2 @@ h3 :> 0)
+
+State 13: <Next line 175, col 12 to line 175, col 89 of module PaceTwoPhase>
+/\ commitVotes = { [ view |-> 0,
+    mem |-> h1,
+    rec |-> [pred |-> <<>>, val |-> v1],
+    saved |-> TRUE,
+    fresh |-> FALSE ],
+  [ view |-> 0,
+    mem |-> h3,
+    rec |-> [pred |-> <<>>, val |-> v1],
+    saved |-> TRUE,
+    fresh |-> TRUE ],
+  [ view |-> 2,
+    mem |-> h1,
+    rec |-> [pred |-> <<>>, val |-> v1],
+    saved |-> TRUE,
+    fresh |-> TRUE ],
+  [ view |-> 2,
+    mem |-> h2,
+    rec |-> [pred |-> <<>>, val |-> v1],
+    saved |-> TRUE,
+    fresh |-> TRUE ] }
+/\ prepVotes = { [view |-> 0, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 0, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 1, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 1, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 1, mem |-> h3, rec |-> [pred |-> <<>>, val |-> v2]],
+  [view |-> 2, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 2, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v1]] }
+/\ view = (h1 :> 0 @@ h2 :> 2 @@ h3 :> 1)
+/\ opened = {[pred |-> <<>>, val |-> v1]}
+/\ hist = (h1 :> <<v1>> @@ h2 :> <<v1>> @@ h3 :> <<>>)
+/\ lockView = (h1 :> -1 @@ h2 :> 2 @@ h3 :> -1)
+
+1645756 states generated, 346601 distinct states found, 173731 states left on queue.
+The depth of the complete state graph search is 13.
+The average outdegree of the complete state graph is 2 (minimum is 0, the maximum 15 and the 95th percentile is 6).
+Checkpointing of run out2/states_tp_m4_s1/26-11-30-19-02-41
+Checkpointing completed at (2026-11-30 19:03:03)
+Finished in 21s at (2026-11-30 19:03:03)

@@ -1,0 +1,44 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 96 and seed -8228543240797081707 with 6 workers on 28 cores with 36409MB heap and 64MB offheap memory [pid: 3732616] (Linux 5.14.0-503.26.1.el9_5.x86_64 amd64, Red Hat, Inc. 17.0.21 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file <project>/tla/PaceCoreVote.tla
+Parsing file <project>/tla/PaceCommon.tla
+Parsing file /tmp/Integers.tla
+Parsing file /tmp/Sequences.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/TLC.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module PaceCommon
+Semantic processing of module PaceCoreVote
+Starting... (2026-11-30 18:56:00)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-30 18:56:00.
+Error: Invariant OneRecordPerState is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ pending = (h1 :> FALSE @@ h2 :> FALSE)
+/\ opened = {}
+/\ hist = (h1 :> <<>> @@ h2 :> <<>>)
+/\ votes = {}
+
+State 2: <Next line 89, col 12 to line 89, col 51 of module PaceCoreVote>
+/\ pending = (h1 :> TRUE @@ h2 :> FALSE)
+/\ opened = {}
+/\ hist = (h1 :> <<v1>> @@ h2 :> <<>>)
+/\ votes = {[mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1], saved |-> TRUE]}
+
+State 3: <Next line 89, col 12 to line 89, col 51 of module PaceCoreVote>
+/\ pending = (h1 :> TRUE @@ h2 :> TRUE)
+/\ opened = {}
+/\ hist = (h1 :> <<v1>> @@ h2 :> <<v2>>)
+/\ votes = { [mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1], saved |-> TRUE],
+  [mem |-> h2, rec |-> [pred |-> <<>>, val |-> v2], saved |-> TRUE] }
+
+29 states generated, 12 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 5.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 1 and the 95th percentile is 1).
+Finished in 00s at (2026-11-30 18:56:01)

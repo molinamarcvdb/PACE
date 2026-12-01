@@ -1,0 +1,3 @@
+# Additional encrypted-delivery dependency, tested locally at this version.
+# Install into the isolated LaZer runtime, not the project environment.
+cryptography==50.0.1

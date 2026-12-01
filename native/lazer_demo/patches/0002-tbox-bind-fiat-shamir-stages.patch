@@ -1,0 +1,357 @@
+diff --git a/src/lin-proofs.c b/src/lin-proofs.c
+index b970bc9..698676f 100644
+--- a/src/lin-proofs.c
++++ b/src/lin-proofs.c
+@@ -1,5 +1,89 @@
+ #include "lazer.h"
+ #include "lnp-tbox.h"
++
++/* PACE_FS_HELPERS_BEGIN -- also exercised by the standalone regression probe.
++ * Hash public proof messages, not their in-memory structs or signed encodings.
++ * Copy before reduction: hashing must not change a response used in equations.
++ */
++static void
++_pace_fs_u32 (shake128_state_t state, uint32_t value)
++{
++  uint8_t bytes[4];
++  unsigned int i;
++  for (i = 0; i < 4; i++)
++    bytes[i] = (uint8_t)(value >> (8 * i));
++  shake128_absorb (state, bytes, sizeof (bytes));
++}
++
++static void
++_pace_fs_vector (shake128_state_t state, uint32_t tag, polyvec_t vector)
++{
++  _pace_fs_u32 (state, tag);
++  _pace_fs_u32 (state, vector != NULL);
++  if (vector != NULL)
++    {
++      polyring_srcptr ring = polyvec_get_ring (vector);
++      const unsigned int degree = polyring_get_deg (ring);
++      const unsigned int bits = polyring_get_log2q (ring);
++      const unsigned int count = polyvec_get_nelems (vector);
++      /* One polynomial at a time: bounded independently of vector length. */
++      uint8_t encoded[((size_t)bits * degree + 7) / 8 + 1];
++      coder_state_t coder;
++      poly_t copy;
++      unsigned int i;
++      size_t length;
++      _pace_fs_u32 (state, count);
++      _pace_fs_u32 (state, degree);
++      _pace_fs_u32 (state, bits);
++      poly_alloc (copy, ring);
++      for (i = 0; i < count; i++)
++        {
++          poly_set (copy, polyvec_get_elem (vector, i));
++          poly_mod (copy, copy);
++          poly_redp (copy, copy);
++          /* The upstream coder reads the first byte before clearing bits. */
++          memset (encoded, 0, sizeof (encoded));
++          coder_enc_begin (coder, encoded);
++          coder_enc_urandom2 (coder, copy, polyring_get_mod (ring), bits);
++          coder_enc_end (coder);
++          length = coder_get_offset (coder) / 8;
++          ASSERT_ERR (length <= sizeof (encoded));
++          shake128_absorb (state, encoded, length);
++        }
++      poly_free (copy);
++    }
++}
++
++static void
++_pace_fs_batch_seed (uint8_t result[32], const uint8_t projection_seed[32],
++                     polyvec_t z3, polyvec_t z4, polyvec_t tg)
++{
++  static const uint8_t domain[] = "PACE-LaZer-tbox-coeff-v1";
++  shake128_state_t state;
++  shake128_init (state);
++  shake128_absorb (state, domain, sizeof (domain) - 1);
++  shake128_absorb (state, projection_seed, 32);
++  _pace_fs_vector (state, 3, z3);
++  _pace_fs_vector (state, 4, z4);
++  _pace_fs_vector (state, 5, tg);
++  shake128_squeeze (state, result, 32);
++  shake128_clear (state);
++}
++
++static void
++_pace_fs_quad_seed (uint8_t result[32], const uint8_t batch_seed[32],
++                    polyvec_t h_batch)
++{
++  static const uint8_t domain[] = "PACE-LaZer-tbox-poly-v1";
++  shake128_state_t state;
++  shake128_init (state);
++  shake128_absorb (state, domain, sizeof (domain) - 1);
++  shake128_absorb (state, batch_seed, 32);
++  _pace_fs_vector (state, 6, h_batch);
++  shake128_squeeze (state, result, 32);
++  shake128_clear (state);
++}
++/* PACE_FS_HELPERS_END */
+ #include "memory.h"
+ 
+ #if DEBUGINFO == DEBUGINFO_ENABLED
+@@ -106,7 +190,8 @@ static void ___schwartz_zippel_accumulate_z4 (
+     spolymat_ptr R2i2[], spolyvec_ptr r1i2[], poly_ptr r0i2[],
+     spolymat_ptr R2t, spolyvec_ptr r1t, poly_ptr r0t, polymat_t Ds,
+     polymat_t Dm, polyvec_t u, polymat_t oDs, polymat_t oDm, polyvec_t z4,
+-    const uint8_t seed[32], uint32_t dom, const lnp_tbox_params_t params,
++    const uint8_t batch_seed[32], const uint8_t projection_seed[32],
++    uint32_t dom, const lnp_tbox_params_t params,
+     spolyvec_t u0, spolyvec_t u1, spolymat_t t0, spolymat_t t1);
+ static void ___schwartz_zippel_accumulate_z3 (
+     spolymat_ptr R2i[], spolyvec_ptr r1i[], poly_ptr r0i[],
+@@ -115,7 +200,8 @@ static void ___schwartz_zippel_accumulate_z3 (
+     const unsigned int *const *const Es, const unsigned int *Es_nrows,
+     const unsigned int *const *const Em, const unsigned int *Em_nrows,
+     const unsigned int *const Ps, const unsigned int Ps_nrows, polyvec_t z3,
+-    const uint8_t seed[32], uint32_t dom, const lnp_tbox_params_t params,
++    const uint8_t batch_seed[32], const uint8_t projection_seed[32],
++    uint32_t dom, const lnp_tbox_params_t params,
+     spolyvec_t u0, spolyvec_t u1, spolymat_t t0, spolymat_t t1);
+ 
+ static inline void
+@@ -241,8 +327,7 @@ _lnp_tbox_prove (uint8_t hash[32], polyvec_t tB, polyvec_t h, poly_t c,
+   spolymat_ptr R2prime_sz2[lambda / 2];
+   spolyvec_ptr r1prime_sz2[lambda / 2];
+   poly_ptr r0prime_sz2[lambda / 2];
+-  shake128_state_t hstate;
+-  coder_state_t cstate;
++  shake128_state_t hstate; /* private prover randomness expansion */
+   uint8_t hash0[32];
+   uint8_t expseed[3 * 32];
+   const uint8_t *seed_rej34 = expseed;
+@@ -255,9 +340,7 @@ _lnp_tbox_prove (uint8_t hash[32], polyvec_t tB, polyvec_t h, poly_t c,
+   spolymat_t R2t;
+   spolyvec_t r1t;
+   poly_t r0t;
+-  size_t outlen;
+-  /* buff for encoding of tg */
+-  uint8_t out[CEIL (log2q * d * lambda / 2, 8) + 1];
++
+   poly_ptr poly;
+   intvec_ptr coeffs;
+   int_ptr coeff;
+@@ -412,23 +495,9 @@ _lnp_tbox_prove (uint8_t hash[32], polyvec_t tB, polyvec_t h, poly_t c,
+   /* encode and hash tg */
+   DEBUG_PRINTF (DEBUG_LEVEL >= 2, "%s", "encode and hash tg");
+ 
+-  polyvec_mod (tg, tg);
+-  polyvec_redp (tg, tg);
+-
+-  coder_enc_begin (cstate, out);
+-  coder_enc_urandom3 (cstate, tg, q, log2q);
+-  coder_enc_end (cstate);
+-
+-  outlen = coder_get_offset (cstate);
+-  ASSERT_ERR (outlen % 8 == 0);
+-  ASSERT_ERR (outlen / 8 <= CEIL (log2q * d * lambda / 2, 8) + 1);
+-  outlen >>= 3; /* nbits to nbytes */
+-
+-  shake128_init (hstate);
+-  shake128_absorb (hstate, hash, 32);
+-  shake128_absorb (hstate, out, outlen);
+-  shake128_squeeze (hstate, hash, 32);
+-  shake128_clear (hstate);
++  /* Responses are fixed before the coefficient-batching challenge. */
++  _pace_fs_batch_seed (hash, hash0, nex > 0 ? z3 : NULL,
++                       nprime > 0 ? z4 : NULL, tg);
+   STOPWATCH_STOP (stopwatch_lnp_tbox_prove_tg);
+ 
+   /* allocate tmp space for 1 quadrativ eq */
+@@ -616,7 +685,7 @@ _lnp_tbox_prove (uint8_t hash[32], polyvec_t tB, polyvec_t h, poly_t c,
+       ___schwartz_zippel_accumulate_z4 (
+           R2prime_sz, r1prime_sz, r0prime_sz, R2prime_sz2, r1prime_sz2,
+           r0prime_sz2, R2t, r1t, r0t, Ds, Dm, u, oDs, oDm, z4,
+-          hash0, // XXX why hash0 needed ??
++          hash, hash0, /* fresh V challenge, original Rprime projection */
+           lambda * (2 * (d - 1) + 2 + Z), params, u0, u1, t0, t1);
+     }
+   STOPWATCH_STOP (stopwatch_lnp_tbox_prove_sz_z4);
+@@ -627,7 +696,7 @@ _lnp_tbox_prove (uint8_t hash[32], polyvec_t tB, polyvec_t h, poly_t c,
+       ___schwartz_zippel_accumulate_z3 (
+           R2prime_sz, r1prime_sz, r0prime_sz, R2prime_sz2, r1prime_sz2,
+           r0prime_sz2, R2t, r1t, r0t, Es, Es_nrows, Em, Em_nrows, Ps, Ps_nrows,
+-          z3, hash0, lambda * (2 * (d - 1) + 2 + Z + 256), params, u0, u1, t0,
++          z3, hash, hash0, lambda * (2 * (d - 1) + 2 + Z + 256), params, u0, u1, t0,
+           t1);
+     }
+   STOPWATCH_STOP (stopwatch_lnp_tbox_prove_sz_z3);
+@@ -702,6 +771,8 @@ _lnp_tbox_prove (uint8_t hash[32], polyvec_t tB, polyvec_t h, poly_t c,
+ 
+ #endif
+ 
++  /* Fix h before deriving the polynomial-batching challenge mu. */
++  _pace_fs_quad_seed (hash, hash, h);
+   DEBUG_PRINTF (DEBUG_LEVEL >= 2, "%s", "call many_prove");
+   lnp_quad_many_prove (hash, tB, c, z1, z21, hint, s1, m, s2, tA2, A1, A2prime,
+                        Bprime, R2prime_sz, r1prime_sz, lambda / 2 + 2,
+@@ -783,8 +854,6 @@ _lnp_tbox_verify (uint8_t hash[32], polyvec_t h, poly_t c, polyvec_t z1,
+   const unsigned int Z = params->Z;
+   polyring_srcptr Rq = tbox->ring;
+   const unsigned int d = polyring_get_deg (Rq);
+-  int_srcptr q = polyring_get_mod (Rq);
+-  const unsigned int log2q = polyring_get_log2q (Rq);
+   const unsigned int lambda = params->quad_eval->lambda;
+ #if ASSERT == ASSERT_ENABLED
+   const unsigned int lext = params->tbox->lext;
+@@ -807,11 +876,7 @@ _lnp_tbox_verify (uint8_t hash[32], polyvec_t h, poly_t c, polyvec_t z1,
+   poly_ptr r0prime_sz2[lambda / 2];
+   unsigned int i;
+   int b;
+-  shake128_state_t hstate;
+-  coder_state_t cstate;
+-  size_t outlen;
+-  /* buff for encoding of tg */
+-  uint8_t out[CEIL (log2q * d * lambda / 2, 8) + 1];
++
+   polyvec_t tg;
+   poly_ptr poly;
+   int_ptr coeff;
+@@ -1033,23 +1098,9 @@ _lnp_tbox_verify (uint8_t hash[32], polyvec_t h, poly_t c, polyvec_t z1,
+ 
+   /* encode and hash tg */
+ 
+-  polyvec_mod (tg, tg);
+-  polyvec_redp (tg, tg);
+-
+-  coder_enc_begin (cstate, out);
+-  coder_enc_urandom3 (cstate, tg, q, log2q);
+-  coder_enc_end (cstate);
+-
+-  outlen = coder_get_offset (cstate);
+-  ASSERT_ERR (outlen % 8 == 0);
+-  ASSERT_ERR (outlen / 8 <= CEIL (log2q * d * lambda / 2, 8) + 1);
+-  outlen >>= 3; /* nbits to nbytes */
+-
+-  shake128_init (hstate);
+-  shake128_absorb (hstate, hash, 32);
+-  shake128_absorb (hstate, out, outlen);
+-  shake128_squeeze (hstate, hash, 32);
+-  shake128_clear (hstate);
++  /* Responses are fixed before the coefficient-batching challenge. */
++  _pace_fs_batch_seed (hash, hash0, nex > 0 ? z3 : NULL,
++                       nprime > 0 ? z4 : NULL, tg);
+ 
+   /* .. then add the internal equations resulting from the norm proofs .. */
+   STOPWATCH_START (stopwatch_lnp_tbox_verify_sz_beta3,
+@@ -1105,7 +1156,7 @@ _lnp_tbox_verify (uint8_t hash[32], polyvec_t h, poly_t c, polyvec_t z1,
+     {
+       ___schwartz_zippel_accumulate_z4 (
+           R2prime_sz, r1prime_sz, r0prime_sz, R2prime_sz2, r1prime_sz2,
+-          r0prime_sz2, R2t, r1t, r0t, Ds, Dm, u, oDs, oDm, z4, hash0,
++          r0prime_sz2, R2t, r1t, r0t, Ds, Dm, u, oDs, oDm, z4, hash, hash0,
+           lambda * (2 * (d - 1) + 2 + Z), params, u0, u1, t0, t1);
+     }
+   STOPWATCH_STOP (stopwatch_lnp_tbox_verify_sz_z4);
+@@ -1115,7 +1166,7 @@ _lnp_tbox_verify (uint8_t hash[32], polyvec_t h, poly_t c, polyvec_t z1,
+       ___schwartz_zippel_accumulate_z3 (
+           R2prime_sz, r1prime_sz, r0prime_sz, R2prime_sz2, r1prime_sz2,
+           r0prime_sz2, R2t, r1t, r0t, Es, Es_nrows, Em, Em_nrows, Ps, Ps_nrows,
+-          z3, hash0, lambda * (2 * (d - 1) + 2 + Z + 256), params, u0, u1, t0,
++          z3, hash, hash0, lambda * (2 * (d - 1) + 2 + Z + 256), params, u0, u1, t0,
+           t1);
+     }
+   STOPWATCH_STOP (stopwatch_lnp_tbox_verify_sz_z3);
+@@ -1148,6 +1199,8 @@ _lnp_tbox_verify (uint8_t hash[32], polyvec_t h, poly_t c, polyvec_t z1,
+       R2prime_sz[i]->nelems_max = NELEMS_DIAG (np);
+     }
+ 
++  /* Use exactly the same h-bound prefix as the prover. */
++  _pace_fs_quad_seed (hash, hash, h);
+   b = lnp_quad_many_verify (hash, c, z1, z21, hint, tA1, tB, A1, A2prime,
+                             Bprime, R2prime_sz, r1prime_sz, r0prime_sz,
+                             lambda / 2 + 2, quad);
+@@ -2798,7 +2851,8 @@ ___schwartz_zippel_accumulate_z4 (
+     spolymat_ptr R2i2[], spolyvec_ptr r1i2[], poly_ptr r0i2[],
+     spolymat_ptr R2t, spolyvec_ptr r1t, poly_ptr r0t, polymat_t Ds,
+     polymat_t Dm, polyvec_t u, polymat_t oDs, polymat_t oDm, polyvec_t z4,
+-    const uint8_t seed[32], uint32_t dom, const lnp_tbox_params_t params,
++    const uint8_t batch_seed[32], const uint8_t projection_seed[32],
++    uint32_t dom, const lnp_tbox_params_t params,
+     spolyvec_t u0, spolyvec_t u1, spolymat_t t0, spolymat_t t1)
+ {
+   abdlop_params_srcptr tbox = params->tbox;
+@@ -2839,7 +2893,7 @@ ___schwartz_zippel_accumulate_z4 (
+   INTMAT_T (vR_, lambda, nprime * d, Rq->q->nlimbs);
+   INTMAT_T (vR, lambda, nprime * d, 2 * Rq->q->nlimbs);
+   INTVEC_T (vRu, lambda, 2 * Rq->q->nlimbs);
+-  intmat_urandom (V, q, log2q, seed, dom);
++  intmat_urandom (V, q, log2q, batch_seed, dom);
+ 
+   polymat_alloc (mat, Rq, nprime, MAX (m1, l));
+   polymat_alloc (vRpol, Rq, lambda, nprime);
+@@ -2886,7 +2940,7 @@ ___schwartz_zippel_accumulate_z4 (
+ 
+       for (i = 0; i < 256; i++)
+         {
+-          __expand_Rprime_i (Rprimei, nprime * d, i, seed);
++          __expand_Rprime_i (Rprimei, nprime * d, i, projection_seed);
+ 
+           for (k = 0; k < lambda; k++)
+             {
+@@ -2925,7 +2979,7 @@ ___schwartz_zippel_accumulate_z4 (
+ 
+       for (i = 0; i < 256; i++)
+         {
+-          __expand_Rprime_i (Rprimei, nprime * d, i, seed);
++          __expand_Rprime_i (Rprimei, nprime * d, i, projection_seed);
+ 
+           for (k = 0; k < lambda; k++)
+             {
+@@ -2978,7 +3032,7 @@ ___schwartz_zippel_accumulate_z4 (
+   INTMAT_T (Rprime, 256, nprime * d, 1);
+   for (i = 0; i < 256; i++)
+     {
+-      __expand_Rprime_i (Rprimei, nprime * d, i, seed);
++      __expand_Rprime_i (Rprimei, nprime * d, i, projection_seed);
+       for (j = 0; j < nprime * d; j++)
+         RPRIME[i * (nprime * d) + j] = Rprimei[j];
+     }
+@@ -3174,7 +3228,8 @@ ___schwartz_zippel_accumulate_z3 (
+     const unsigned int *const *const Es, const unsigned int *Es_nrows,
+     const unsigned int *const *const Em, const unsigned int *Em_nrows,
+     const unsigned int *const Ps, const unsigned int Ps_nrows, polyvec_t z3,
+-    const uint8_t seed[32], uint32_t dom, const lnp_tbox_params_t params,
++    const uint8_t batch_seed[32], const uint8_t projection_seed[32],
++    uint32_t dom, const lnp_tbox_params_t params,
+     spolyvec_t u0, spolyvec_t u1, spolymat_t t0, spolymat_t t1)
+ {
+   abdlop_params_srcptr tbox = params->tbox;
+@@ -3240,7 +3295,7 @@ ___schwartz_zippel_accumulate_z3 (
+   intmat_alloc (vR, lambda, nex * d, 2 * Rq->q->nlimbs);
+   intvec_alloc (vRf, lambda, 2 * Rq->q->nlimbs);
+   // XXX
+-  intmat_urandom (V, q, log2q, seed, dom);
++  intmat_urandom (V, q, log2q, batch_seed, dom);
+ 
+   // printf ("V:\n");
+   // intmat_dump (V);
+@@ -3289,7 +3344,7 @@ ___schwartz_zippel_accumulate_z3 (
+ 
+       for (i = 0; i < 256; i++)
+         {
+-          __expand_R_i (Ri, nex * d, i, seed);
++          __expand_R_i (Ri, nex * d, i, projection_seed);
+ 
+           for (k = 0; k < lambda; k++)
+             {
+@@ -3328,7 +3383,7 @@ ___schwartz_zippel_accumulate_z3 (
+ 
+       for (i = 0; i < 256; i++)
+         {
+-          __expand_R_i (Ri, nex * d, i, seed);
++          __expand_R_i (Ri, nex * d, i, projection_seed);
+ 
+           for (k = 0; k < lambda; k++)
+             {
+@@ -3366,7 +3421,7 @@ ___schwartz_zippel_accumulate_z3 (
+   INTMAT_T (Rprime, 256, nex * d, 1);
+   for (i = 0; i < 256; i++)
+     {
+-      _expand_i (Rprimei, nex * d, i, seed);
++      _expand_i (Rprimei, nex * d, i, projection_seed);
+       for (j = 0; j < nex * d; j++)
+         RPRIME[i * (nex * d) + j] = Rprimei[j];
+     }

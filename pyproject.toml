@@ -1,0 +1,25 @@
+[project]
+name = "asyncddp"
+version = "0.1.0"
+description = "PACE: per-client DP caps in buffered asynchronous FL; simulator, accountants and analysis"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.0",
+    "torchvision>=0.15",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "scikit-learn>=1.3",
+    "dp-accounting>=0.6.0",
+    "cryptography>=45.0.0",
+    "tqdm>=4.0",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+federated-data = ["h5py>=3.11"]
+finetune = ["datasets>=4.0", "transformers>=4.50"]
+
+[tool.setuptools]
+packages = ["asyncddp", "asyncddp.prototype"]

@@ -1,0 +1,52 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 41 and seed -695477508522667510 with 2 workers on 28 cores with 36409MB heap and 64MB offheap memory [pid: 3737668] (Linux 5.14.0-503.26.1.el9_5.x86_64 amd64, Red Hat, Inc. 17.0.21 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file <project>/tla/PaceTwoPhase.tla
+Parsing file <project>/tla/PaceCommon.tla
+Parsing file /tmp/Integers.tla
+Parsing file /tmp/Sequences.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/TLC.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module PaceCommon
+Semantic processing of module PaceTwoPhase
+Starting... (2026-11-30 19:02:24)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-30 19:02:25.
+Error: Invariant OnePreparePerView is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ commitVotes = {}
+/\ prepVotes = {}
+/\ view = (h1 :> 0 @@ h2 :> 0)
+/\ opened = {}
+/\ hist = (h1 :> <<>> @@ h2 :> <<>>)
+/\ lockView = (h1 :> -1 @@ h2 :> -1)
+
+State 2: <Next line 175, col 12 to line 175, col 89 of module PaceTwoPhase>
+/\ commitVotes = {}
+/\ prepVotes = {[view |-> 0, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]]}
+/\ view = (h1 :> 0 @@ h2 :> 0)
+/\ opened = {}
+/\ hist = (h1 :> <<>> @@ h2 :> <<>>)
+/\ lockView = (h1 :> -1 @@ h2 :> -1)
+
+State 3: <Next line 175, col 12 to line 175, col 89 of module PaceTwoPhase>
+/\ commitVotes = {}
+/\ prepVotes = { [view |-> 0, mem |-> h1, rec |-> [pred |-> <<>>, val |-> v1]],
+  [view |-> 0, mem |-> h2, rec |-> [pred |-> <<>>, val |-> v2]] }
+/\ view = (h1 :> 0 @@ h2 :> 0)
+/\ opened = {}
+/\ hist = (h1 :> <<>> @@ h2 :> <<>>)
+/\ lockView = (h1 :> -1 @@ h2 :> -1)
+
+23 states generated, 15 distinct states found, 10 states left on queue.
+The depth of the complete state graph search is 3.
+The average outdegree of the complete state graph is 2 (minimum is 2, the maximum 2 and the 95th percentile is 2).
+Checkpointing of run out2/states_tp_overbound/26-11-30-19-02-24
+Checkpointing completed at (2026-11-30 19:02:25)
+Finished in 00s at (2026-11-30 19:02:25)

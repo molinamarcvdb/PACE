@@ -1,0 +1,15 @@
+q05 pace_reference  severe   val -1.07±1.67 [-3.38,+0.59] wins 2/5  test n/a
+q05 pace_reference  moderate val -0.83±2.83 [-4.40,+2.02] wins 3/5  test n/a
+q05 pace_reference  equal    val +1.65±3.81 [-3.97,+5.64] wins 4/5  test n/a
+q05 pace_mean       severe   val -0.69±1.73 [-2.54,+1.69] wins 2/5  test n/a
+q05 pace_mean       moderate val +1.62±1.71 [-0.45,+3.15] wins 3/5  test n/a
+q05 pace_mean       equal    val +3.37±6.72 [-4.85,+13.43] wins 4/5  test n/a
+q1 pace_reference  severe   val -0.60±1.50 [-2.13,+1.91] wins 1/5  test n/a
+q1 pace_reference  moderate val -0.14±0.77 [-1.13,+0.79] wins 2/5  test n/a
+q1 pace_reference  equal    val +3.18±3.54 [-1.49,+8.18] wins 4/5  test n/a
+q1 pace_mean       severe   val -0.37±1.88 [-2.62,+2.14] wins 2/5  test n/a
+q1 pace_mean       moderate val +1.39±2.14 [-0.39,+4.44] wins 3/5  test n/a
+q1 pace_mean       equal    val +3.02±4.72 [-0.73,+11.09] wins 4/5  test n/a
+schedules identical 60 of 60 []
+cell means -1.07..+3.37; per run -4.85..+13.43; overall mean +0.88
+audit {'passed': True, 'successful_releases': 100, 'max_reference_epsilon': 9.999999999491955, 'completed_unused_uploads': 0, 'used_uploads': 20000, 'unfinished_jobs': 556, 'retired_clients': 249}

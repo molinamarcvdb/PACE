@@ -1,0 +1,307 @@
+{
+  "scope": "OPALWR arithmetic plus share commitments; NOT accepted-input validity",
+  "complete_input_validity": false,
+  "missing_constraints": [
+    "SHAKE256/rejection-sampling output linked to the second-mask seed",
+    "approved commitment/LWR/proof parameters and authenticated key generation",
+    "joint extraction/simulation required by the active OPA reduction"
+  ],
+  "upstream_revision": "10eafeca4cd53ff4fc54193dce904dbd0026fefd",
+  "profile_digest": "1721fe5abdb308f82a941b165c9218e73880370c4afd4617147aa7ab255123b6",
+  "ring_degree": 64,
+  "proof_modulus": 27105925,
+  "rows": 70,
+  "binary_columns": 1300,
+  "setup": {
+    "q": 257,
+    "p": 17,
+    "matrix": [
+      [
+        23,
+        7
+      ],
+      [
+        11,
+        17
+      ]
+    ],
+    "M": 2,
+    "B": 2,
+    "N_max": 2,
+    "threshold": 2,
+    "committee_size": 3,
+    "hash": "pace-opalwr-hash-mask-shake256-v1"
+  },
+  "commitment": {
+    "key_digest": "b2cec9358d8bcf3020305eadd0f7f2b0c8608a32362436a5e3daa0fce95293ea",
+    "modulus": 65537,
+    "rows": 2,
+    "opening_bits": 128,
+    "approved_binding_security": false,
+    "key_generation": "fixed PUBLIC teaching fixture, not authenticated production setup"
+  },
+  "generator_policy": "binary partitions remain in Ajtai; no BDLOP binary constraints",
+  "header_sha256": "3e5dbfd39db5b6510a01b0d53ce34faa71f6686feb6eb0b8222b491f61d89a12",
+  "specification_sha256": "56285da131aff39ebb838b98590b9cee331d851fd1a6f01474b9a9b87127c64a",
+  "generator_sha256": "c0c418dc69721010dd0e57e52f4ec16dd5ccce0e340454b0c37934248008762c",
+  "repetitions": 3,
+  "valid_acceptances": 3,
+  "tampered_proof_rejections": 30,
+  "valid_recipient_openings": 9,
+  "signed_bad_delivery_rejections": 9,
+  "replay_rejections": 3,
+  "worker_failures": 0,
+  "median_prove_ms": 2534.928171080537,
+  "median_valid_verify_ms": 1830.1505720010027,
+  "trials": [
+    {
+      "proof_bytes": 235790,
+      "prove_ms": 4441.041692043655,
+      "checks": {
+        "valid": {
+          "accepted": true,
+          "reason": "native_verifier_accepted",
+          "verify_ms": 1987.7254839520901
+        },
+        "changed_label": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1815.8257639734074
+        },
+        "changed_upload_id": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1809.1772539773956
+        },
+        "changed_metadata": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1799.098435905762
+        },
+        "changed_masked_input": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1810.54736697115
+        },
+        "changed_proof_byte": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1855.2271479275078
+        },
+        "truncated_proof": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 288.2220570463687
+        },
+        "appended_proof_byte": {
+          "accepted": false,
+          "reason": "noncanonical_proof_length",
+          "verify_ms": 1866.4105670759454
+        },
+        "empty_proof": {
+          "accepted": false,
+          "reason": "empty_proof",
+          "verify_ms": 0.0
+        },
+        "changed_commitment": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1807.2165119228885
+        },
+        "reordered_commitments": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1805.4363360861316
+        }
+      },
+      "opening_checks": {
+        "valid_all_recipients": {
+          "checked": true,
+          "recipients": 3
+        },
+        "signed_wrong_share": {
+          "checked": true,
+          "reason": "commitment_mismatch"
+        },
+        "signed_wrong_opening": {
+          "checked": true,
+          "reason": "commitment_mismatch"
+        },
+        "signed_swapped_envelopes": {
+          "checked": true,
+          "reason": "aead_rejected"
+        },
+        "replay": {
+          "checked": true,
+          "reason": "duplicate_id"
+        }
+      }
+    },
+    {
+      "proof_bytes": 235807,
+      "prove_ms": 2345.3685650601983,
+      "checks": {
+        "valid": {
+          "accepted": true,
+          "reason": "native_verifier_accepted",
+          "verify_ms": 1830.1505720010027
+        },
+        "changed_label": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1835.924430983141
+        },
+        "changed_upload_id": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2002.4288170970976
+        },
+        "changed_metadata": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1970.1608599862084
+        },
+        "changed_masked_input": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1825.1189440488815
+        },
+        "changed_proof_byte": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1833.4857319714502
+        },
+        "truncated_proof": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 293.9092409797013
+        },
+        "appended_proof_byte": {
+          "accepted": false,
+          "reason": "noncanonical_proof_length",
+          "verify_ms": 1836.3491139607504
+        },
+        "empty_proof": {
+          "accepted": false,
+          "reason": "empty_proof",
+          "verify_ms": 0.0
+        },
+        "changed_commitment": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1829.2229539947584
+        },
+        "reordered_commitments": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1836.270343977958
+        }
+      },
+      "opening_checks": {
+        "valid_all_recipients": {
+          "checked": true,
+          "recipients": 3
+        },
+        "signed_wrong_share": {
+          "checked": true,
+          "reason": "commitment_mismatch"
+        },
+        "signed_wrong_opening": {
+          "checked": true,
+          "reason": "commitment_mismatch"
+        },
+        "signed_swapped_envelopes": {
+          "checked": true,
+          "reason": "aead_rejected"
+        },
+        "replay": {
+          "checked": true,
+          "reason": "duplicate_id"
+        }
+      }
+    },
+    {
+      "proof_bytes": 235710,
+      "prove_ms": 2534.928171080537,
+      "checks": {
+        "valid": {
+          "accepted": true,
+          "reason": "native_verifier_accepted",
+          "verify_ms": 1809.8290340276435
+        },
+        "changed_label": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1810.467486968264
+        },
+        "changed_upload_id": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1814.3111401004717
+        },
+        "changed_metadata": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1809.5349320210516
+        },
+        "changed_masked_input": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1808.8052910752594
+        },
+        "changed_proof_byte": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2114.1300580929965
+        },
+        "truncated_proof": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 367.8140219999477
+        },
+        "appended_proof_byte": {
+          "accepted": false,
+          "reason": "noncanonical_proof_length",
+          "verify_ms": 1810.9978240681812
+        },
+        "empty_proof": {
+          "accepted": false,
+          "reason": "empty_proof",
+          "verify_ms": 0.0
+        },
+        "changed_commitment": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1807.672422961332
+        },
+        "reordered_commitments": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 1809.5359089784324
+        }
+      },
+      "opening_checks": {
+        "valid_all_recipients": {
+          "checked": true,
+          "recipients": 3
+        },
+        "signed_wrong_share": {
+          "checked": true,
+          "reason": "commitment_mismatch"
+        },
+        "signed_wrong_opening": {
+          "checked": true,
+          "reason": "commitment_mismatch"
+        },
+        "signed_swapped_envelopes": {
+          "checked": true,
+          "reason": "aead_rejected"
+        },
+        "replay": {
+          "checked": true,
+          "reason": "duplicate_id"
+        }
+      }
+    }
+  ]
+}

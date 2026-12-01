@@ -1,0 +1,12 @@
+diff --git a/src/lnp-quad.c b/src/lnp-quad.c
+--- a/src/lnp-quad.c
++++ b/src/lnp-quad.c
+@@ -265,7 +265,7 @@
+                                 params->stdev2sqr);
+           if (params->rej2 == 2)
+             rej = rej_bimodal (rngstate, z2coeffs, cs2coeffs, params->scM2,
+-                               params->stdev1sqr);
++                               params->stdev2sqr);
+           if (rej)
+             {
+               DEBUG_PRINTF (DEBUG_PRINT_REJ, "%s", "reject compr");

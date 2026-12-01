@@ -1,0 +1,59 @@
+{
+ "estimator_commit": "195e1c50af8e8d576ac1fde10c108ed0ac6f42ff",
+ "q": "340282366920938463463374607431767867393",
+ "profiles": [
+  {
+   "profile": "pace128-ring",
+   "n": 4096,
+   "log2_p": 92.01124926903461,
+   "samples": 45054,
+   "rough": {
+    "usvp": 178.4
+   },
+   "full": {
+    "usvp": 205.0,
+    "bdd": 204.4,
+    "bdd_hybrid": 204.5,
+    "bdd_mitm_hybrid": 458.3,
+    "dual": 207.1
+   },
+   "min_bits": 178.4
+  },
+  {
+   "profile": "pace128-ring-emnist",
+   "n": 4096,
+   "log2_p": 100.01122725542324,
+   "samples": 45054,
+   "rough": {
+    "usvp": 143.1,
+    "dual_hybrid": 158.1
+   },
+   "full": {
+    "usvp": 171.1,
+    "bdd": 170.4,
+    "bdd_hybrid": 170.4,
+    "bdd_mitm_hybrid": 335.7,
+    "dual": 172.6,
+    "dual_hybrid": 185.5
+   },
+   "min_bits": 143.1
+  },
+  {
+   "profile": "opa-uniform",
+   "n": 2048,
+   "log2_p": 52.99999999563319,
+   "samples": 45054,
+   "rough": {
+    "usvp": 290.5
+   },
+   "full": {
+    "usvp": 312.1,
+    "bdd": 310.8,
+    "bdd_hybrid": 310.8,
+    "bdd_mitm_hybrid": 790.7,
+    "dual": 316.4
+   },
+   "min_bits": 290.5
+  }
+ ]
+}

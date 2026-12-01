@@ -1,0 +1,41 @@
+schedule check: 145 identical, 5 differ ['moderate_churn__capacity_public__seed15', 'moderate_churn__capacity_public__seed17', 'severe__capacity_public__seed17', 'severe_churn__capacity_public__seed15']
+
+sigma (first release) by arm
+  fixed40          1.8935
+  fixed28          1.6349
+  unenforced_mean  1.4338
+  local_dp         1.8935
+  pace_mean        1.4338
+  capacity_public final sigma 1.509-1.555
+
+Table 3 (test) and Table 7 (validation)
+  non-private  test 68.09±2.10 65.06±2.02 58.53±8.06  val 67.06±2.19 63.86±2.27 57.22±8.79  
+  population   test 63.41±1.59 58.76±2.47 51.33±7.53  val 61.93±1.68 57.14±2.70 49.51±8.11  over(severe)=32.4% max=30.32 by regime=32.4, 38.6, 43.7
+  local DP     test 3.18±2.12 1.93±1.79 1.86±1.61  val 3.04±2.12 1.90±1.73 1.82±1.51  over(severe)=0.0% max=10.00 by regime=0.0, 0.0, 0.0
+  PACE fixed   test 59.58±1.58 55.13±1.43 48.72±5.26  val 58.02±1.75 53.34±1.42 46.61±5.28  over(severe)=0.0% max=10.00 by regime=0.0, 0.0, 0.0
+  PACE recal   test 63.05±1.76 59.05±2.06 51.19±6.11  val 61.66±1.70 57.47±2.24 49.29±6.29  
+  fixed 4/3    test 56.12±1.40 51.49±1.68 46.57±3.57  val 54.48±1.60 49.34±1.64 44.62±3.47  
+  recal 4/3    test 60.91±1.60 56.70±2.00 50.44±4.15  val 59.31±1.63 55.10±1.92 48.44±4.51  
+  no checks    test 59.53±1.47 55.02±1.66 48.72±5.26  val 57.97±1.59 53.20±1.72 46.61±5.28  over(severe)=15.8% max=17.62 by regime=15.8, 8.9, 0.0
+  checks pop   test 61.59±1.82 57.91±2.45 51.02±7.66  val 60.13±2.13 56.11±2.91 48.97±8.10  
+  count 28     test 62.11±1.43 57.23±1.50 50.37±4.89  val 60.59±1.44 55.40±1.54 48.35±4.93  
+
+Table 4 and text (paired test differences from fixed40)
+  population - fixed                     severe +3.83±0.57 (5/5) | moderate +3.63±1.55 (5/5) | equal +2.61±5.49 (3/5)
+  population - recal                     severe +0.36±0.47 (4/5) | moderate -0.29±0.84 (2/5) | equal +0.14±4.58 (2/5)
+  no checks - fixed                      severe -0.05±0.34 (2/5) | moderate -0.11±0.34 (2/5) | equal +0.00±0.00 (0/5)
+  checks@pop - fixed (deadline)          severe -13.05±1.76 (0/5) | moderate -7.44±2.00 (0/5) | equal -1.69±5.67 (2/5)
+  count 28 - fixed                       severe +2.53±0.49 (5/5) | moderate +2.10±0.42 (5/5) | equal +1.65±1.49 (4/5)
+  recal - fixed                          severe +3.47±0.59 (5/5) | moderate +3.92±0.92 (5/5) | equal +2.47±1.37 (5/5)
+  recal - count 28                       severe +0.94±0.57 (5/5) | moderate +1.81±0.69 (5/5) | equal +0.82±1.64 (3/5)
+  departures: count 28 - fixed           severe +2.39±0.44 (5/5) | moderate +2.32±0.33 (5/5) | equal +2.22±0.85 (5/5)
+  departures: recal - fixed              severe +2.83±0.53 (5/5) | moderate +3.57±0.45 (5/5) | equal +2.20±1.38 (5/5)
+  departures: recal - count 28           severe +0.44±0.57 (4/5) | moderate +1.24±0.41 (5/5) | equal -0.02±1.98 (3/5)
+  4/3 fixed - fixed                      severe -3.46±0.32 (0/5) | moderate -3.64±0.95 (0/5) | equal -2.15±3.91 (1/5)
+  4/3 recal - recal                      severe -2.14±0.32 (0/5) | moderate -2.35±0.78 (0/5) | equal -0.75±2.58 (1/5)
+  4/3 recal - fixed                      severe +1.33±0.39 (5/5) | moderate +1.57±0.64 (5/5) | equal +1.72±1.54 (5/5)
+  10/7 fixed - fixed                     severe -4.54±0.38 (0/5) | moderate -4.51±1.86 (0/5) | equal -2.21±3.33 (1/5)
+  10/7 recal - fixed                     severe +0.71±0.37 (5/5) | moderate +1.36±0.89 (4/5) | equal +1.52±3.13 (3/5)
+  q=1 - fixed                            severe +1.39±0.34 (5/5) | moderate +1.53±1.15 (5/5) | equal +1.90±2.48 (4/5)
+  recal deadline - fixed                 severe -6.11±1.13 (0/5) | moderate -2.43±0.94 (0/5) | equal +1.43±1.75 (4/5)
+  recal deadline - count 28              severe -1.53±0.75 (0/5) | moderate -0.33±1.02 (1/5) | equal +0.11±1.65 (2/5)

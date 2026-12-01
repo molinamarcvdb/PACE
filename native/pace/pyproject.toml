@@ -1,0 +1,14 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "pace-native"
+version = "0.1.0"
+description = "Python bindings for the PACE Rust reference implementation"
+requires-python = ">=3.10"
+
+[tool.maturin]
+bindings = "pyo3"
+features = ["extension-module"]
+module-name = "pace_native"

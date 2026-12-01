@@ -1,0 +1,101 @@
+diff --git a/src/lin-proofs.c b/src/lin-proofs.c
+index 698676f..7b44b42 100644
+--- a/src/lin-proofs.c
++++ b/src/lin-proofs.c
+@@ -84,6 +84,21 @@ _pace_fs_quad_seed (uint8_t result[32], const uint8_t batch_seed[32],
+   shake128_clear (state);
+ }
+ /* PACE_FS_HELPERS_END */
++
++/* PACE_BATCH_DOMAIN_BEGIN -- shared by prover and verifier; regression-tested. */
++static uint32_t
++_pace_tbox_batch_domain (uint32_t base, unsigned int equation,
++                         unsigned int repetition, unsigned int lambda)
++{
++  uint64_t domain;
++  if (lambda < 2 || (lambda & 1) || repetition >= lambda / 2)
++    abort ();
++  domain = (uint64_t)base + (uint64_t)equation * lambda + repetition;
++  if (domain > UINT32_MAX)
++    abort (); /* Invalid trusted parameters must not silently reuse domains. */
++  return (uint32_t)domain;
++}
++/* PACE_BATCH_DOMAIN_END */
+ #include "memory.h"
+ 
+ #if DEBUGINFO == DEBUGINFO_ENABLED
+@@ -2278,7 +2293,8 @@ ___schwartz_zippel_accumulate2 (
+ 
+   for (i = 0; i < lambda / 2; i++)
+     {
+-      intvec_urandom (V, q, log2q, seed, dom);
++      intvec_urandom (V, q, log2q, seed,
++                      _pace_tbox_batch_domain (dom, 0, i, lambda));
+ 
+       ___schwartz_zippel_accumulate (R2i[i], r1i[i], r0i[i], R2primei,
+                                      r1primei, r0primei, M, subv1, u0, u1, u2,
+@@ -2839,7 +2855,8 @@ ___schwartz_zippel_accumulate_l2 (
+ 
+       ___schwartz_zippel_accumulate2 (
+           R2i, r1i, r0i, R2i2, r1i2, r0i2, R2tptr, r1tptr, r0tptr, 1, seed,
+-          dom, params->quad_eval, u0, u1, u2, t0, t1, t2);
++          _pace_tbox_batch_domain (dom, i, 0, params->quad_eval->lambda),
++          params->quad_eval, u0, u1, u2, t0, t1, t2);
+     }
+ 
+   polyvec_free (tmp_polyvec);
+diff --git a/src/lnp-quad.c b/src/lnp-quad.c
+index 80dd9ae..c94a8ea 100644
+--- a/src/lnp-quad.c
++++ b/src/lnp-quad.c
+@@ -1,6 +1,40 @@
+ #include "lazer.h"
+ #include "stopwatch.h"
+ 
++/* PACE_RESPONSE_BOUND_BEGIN -- the complete compressed second response. */
++static int
++_pace_lnp_second_response_within_bound (polyvec_t z21, polyvec_t residual,
++                                       const int_t bound_squared)
++{
++  const unsigned int nlimbs = polyring_get_mod (polyvec_get_ring (z21))->nlimbs;
++  INT_T (remaining, 2 * nlimbs);
++  INT_T (square, 2 * nlimbs);
++  polyvec_ptr vectors[2] = { z21, residual };
++  unsigned int block, i, k;
++  poly_ptr polynomial;
++  int_srcptr coefficient;
++
++  /* Subtract nonnegative squares from the remaining allowance. Unlike adding
++   * all squares first, this cannot wrap on an oversized malicious response. */
++  int_set (remaining, bound_squared);
++  for (block = 0; block < 2; block++)
++    for (i = 0; i < polyvec_get_nelems (vectors[block]); i++)
++      {
++        polynomial = polyvec_get_elem (vectors[block], i);
++        poly_fromcrt (polynomial);
++        for (k = 0; k < polyring_get_deg (poly_get_ring (polynomial)); k++)
++          {
++            coefficient = poly_get_coeff (polynomial, k);
++            int_mul (square, coefficient, coefficient);
++            if (int_gt (square, remaining))
++              return 0;
++            int_sub (remaining, remaining, square);
++          }
++      }
++  return 1;
++}
++/* PACE_RESPONSE_BOUND_END */
++
+ /*
+  * hash hash of tA1, tB,
+  * tB = (tB_,t, Bprime=(Bprime_,bextprime)
+@@ -497,8 +531,7 @@ lnp_quad_verify (uint8_t hash[32], poly_t c, polyvec_t z1, polyvec_t z21,
+   }
+ 
+   polyvec_subscale (tmp1, gamma, w1, 0);
+-  polyvec_l2sqr (l2sqr, tmp1);
+-  b = int_le (l2sqr, params->Bsqr);
++  b = _pace_lnp_second_response_within_bound (z21, tmp1, params->Bsqr);
+   if (!b) {
+     //printf("norm bound check failed.");
+     goto ret;

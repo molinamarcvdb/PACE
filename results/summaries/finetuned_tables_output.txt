@@ -1,0 +1,56 @@
+
+MobileNet: severe / moderate / equal   (arms present: fixed20, fixed20p, fixed28, fixed28p, fixed40, fixed40h, fixed40p, fixed40x2, fixed40x3, localdp, nocheck40, nonprivate, nonprivate_paceclip, popcal, recal, recalh, recalx2, recalx3)
+  Non-private (tuned)               84.10±0.12  82.40±0.22  77.97±1.43
+  Non-private at PACE's clipping    77.87±0.06  77.99±0.02  77.92±0.20
+  Population calibration            78.24±0.34  78.35±0.24  77.92±0.13   over  32.4%  max eps 30.32
+  Local DP                          29.09±3.12  28.77±2.98  28.53±2.92   over   0.0%  max eps 10.00
+  TEE, fixed noise (1)              76.99±0.15  77.04±0.16  76.99±0.21   over   0.0%  max eps 10.00
+  TEE, recalibration (1)            77.24±0.20  77.30±0.15  77.29±0.22   over   0.0%  max eps 10.00
+  Anytrust, fixed (2)               76.04±0.21  76.06±0.20  76.00±0.22   over   0.0%  max eps 10.00
+  Anytrust, recal (2)               76.66±0.24  76.65±0.19  76.64±0.22   over   0.0%  max eps 10.00
+  Anytrust, fixed (3)               74.98±0.24  74.98±0.17  74.93±0.22   over   0.0%  max eps 10.00
+  Anytrust, recal (3)               75.98±0.21  75.99±0.24  75.96±0.24   over   0.0%  max eps 10.00
+  PACE, fixed (4/3)                 76.67±0.13  76.71±0.19  76.66±0.21   over   0.0%  max eps 10.00
+  PACE, recal (4/3)                 77.06±0.24  77.10±0.18  77.10±0.24   over   0.0%  max eps 10.00
+  No checks, 40 planned             76.91±0.11  77.04±0.14  76.99±0.21   over  15.8%  max eps 17.62
+  Count 20                          76.92±0.24  77.13±0.23  77.32±0.20   over   0.0%  max eps 10.00
+  Count 28                          77.26±0.16  77.25±0.13  77.25±0.22   over   0.0%  max eps 10.00
+  PLD count 20                      76.97±0.22  77.19±0.21  77.37±0.19   over   0.0%  max eps 10.00
+  PLD count 28                      77.35±0.15  77.33±0.12  77.31±0.22   over   0.0%  max eps 10.00
+  PLD count 40                      77.09±0.15  77.16±0.13  77.11±0.22   over   0.0%  max eps 10.00
+
+Gemma: severe / moderate / equal   (arms present: fixed20p, fixed28p, fixed40, fixed40h, fixed40p, fixed40x2, nonprivate, nonprivate_paceclip, popcal, recal, recalh, recalx2)
+  Non-private (tuned)               84.01±0.38  83.58±0.12  82.07±1.55
+  Non-private at PACE's clipping    82.41±0.11  82.32±0.12  81.33±0.72
+  Population calibration            81.21±0.28  81.06±0.25  79.86±0.99   over  32.4%  max eps 30.32
+  TEE, fixed noise (1)              80.28±0.28  80.19±0.31  78.88±0.72   over   0.0%  max eps 10.00
+  TEE, recalibration (1)            80.96±0.37  80.77±0.26  79.46±0.86   over   0.0%  max eps 10.00
+  Anytrust, fixed (2)               78.55±0.26  78.41±0.24  77.02±0.80   over   0.0%  max eps 10.00
+  Anytrust, recal (2)               79.44±0.40  79.27±0.28  78.07±0.67   over   0.0%  max eps 10.00
+  PACE, fixed (4/3)                 79.63±0.31  79.55±0.30  78.20±0.72   over   0.0%  max eps 10.00
+  PACE, recal (4/3)                 80.46±0.44  80.21±0.31  79.03±0.66   over   0.0%  max eps 10.00
+  PLD count 20                      81.32±0.20  81.22±0.17  80.33±0.64   over   0.0%  max eps 10.00
+  PLD count 28                      81.16±0.28  80.96±0.23  79.70±0.92   over   0.0%  max eps 10.00
+  PLD count 40                      80.55±0.26  80.45±0.30  79.15±0.78   over   0.0%  max eps 10.00
+
+Paired differences quoted in Section 7.3 (mean ± s.d. over seeds)
+  MobileNet fixed40h   - fixed40x2  severe +0.63±0.08 | moderate +0.65±0.08 | equal +0.66±0.07
+  MobileNet recalh     - recalx2    severe +0.39±0.08 | moderate +0.44±0.05 | equal +0.46±0.14
+  MobileNet fixed40h   - fixed40x3  severe +1.68±0.15 | moderate +1.73±0.14 | equal +1.73±0.07
+  MobileNet recalh     - recalx3    severe +1.07±0.13 | moderate +1.11±0.12 | equal +1.14±0.15
+  MobileNet fixed40h   - fixed40    severe -0.32±0.06 | moderate -0.33±0.05 | equal -0.33±0.11
+  MobileNet recalh     - recal      severe -0.19±0.05 | moderate -0.20±0.04 | equal -0.19±0.07
+  MobileNet recal      - fixed40    severe +0.25±0.12 | moderate +0.26±0.14 | equal +0.30±0.05
+  MobileNet popcal     - fixed40    severe +1.25±0.38 | moderate +1.31±0.24 | equal +0.93±0.32
+  MobileNet recal      - fixed20p   severe +0.28±0.12 | moderate +0.11±0.08 | equal -0.07±0.09
+  MobileNet recal      - fixed28p   severe -0.10±0.07 | moderate -0.04±0.09 | equal -0.01±0.03
+  MobileNet recal      - fixed40p   severe +0.15±0.11 | moderate +0.14±0.13 | equal +0.18±0.05
+  Gemma     fixed40h   - fixed40x2  severe +1.07±0.14 | moderate +1.14±0.17 | equal +1.19±0.39
+  Gemma     recalh     - recalx2    severe +1.02±0.05 | moderate +0.95±0.09 | equal +0.96±0.17
+  Gemma     fixed40h   - fixed40    severe -0.65±0.08 | moderate -0.65±0.08 | equal -0.68±0.15
+  Gemma     recalh     - recal      severe -0.50±0.10 | moderate -0.56±0.07 | equal -0.43±0.33
+  Gemma     recal      - fixed40    severe +0.68±0.39 | moderate +0.57±0.22 | equal +0.58±0.33
+  Gemma     popcal     - fixed40    severe +0.93±0.49 | moderate +0.87±0.32 | equal +0.97±0.57
+  Gemma     recal      - fixed20p   severe -0.36±0.24 | moderate -0.45±0.15 | equal -0.87±0.39
+  Gemma     recal      - fixed28p   severe -0.20±0.15 | moderate -0.19±0.13 | equal -0.24±0.15
+  Gemma     recal      - fixed40p   severe +0.42±0.39 | moderate +0.32±0.20 | equal +0.31±0.23

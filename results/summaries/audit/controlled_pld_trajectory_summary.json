@@ -1,0 +1,137 @@
+{
+  "target_epsilon": 10.0,
+  "datasets": {
+    "cifar10_pretrained": {
+      "pld_population": {
+        "slow": {
+          "n": 528,
+          "epsilon_median": 3.2517990439635747,
+          "epsilon_q25": 2.3987936672145076,
+          "epsilon_q75": 4.452734623229035,
+          "epsilon_max": 7.2960481020987595,
+          "fraction_over_target": 0.0,
+          "charges_median": 2.0,
+          "charges_max": 11
+        },
+        "medium": {
+          "n": 528,
+          "epsilon_median": 7.123073803691088,
+          "epsilon_q25": 5.817566088611841,
+          "epsilon_q75": 8.267064294573611,
+          "epsilon_max": 11.551953525197858,
+          "fraction_over_target": 0.054924242424242424,
+          "charges_median": 10.5,
+          "charges_max": 26
+        },
+        "fast": {
+          "n": 544,
+          "epsilon_median": 14.328589026399996,
+          "epsilon_q25": 11.797858116029508,
+          "epsilon_q75": 18.772921029918006,
+          "epsilon_max": 25.77176690180356,
+          "fraction_over_target": 0.9136029411764706,
+          "charges_median": 38.0,
+          "charges_max": 100
+        }
+      },
+      "pld_fixed": {
+        "slow": {
+          "n": 528,
+          "epsilon_median": 9.725868782379646,
+          "epsilon_q25": 9.725868782379646,
+          "epsilon_q75": 9.725868782379646,
+          "epsilon_max": 9.725868782379646,
+          "fraction_over_target": 0.0,
+          "charges_median": 19.0,
+          "charges_max": 19
+        },
+        "medium": {
+          "n": 528,
+          "epsilon_median": 9.725868782379646,
+          "epsilon_q25": 9.725868782379646,
+          "epsilon_q75": 9.725868782379646,
+          "epsilon_max": 9.725868782379646,
+          "fraction_over_target": 0.0,
+          "charges_median": 19.0,
+          "charges_max": 19
+        },
+        "fast": {
+          "n": 544,
+          "epsilon_median": 9.725868782379646,
+          "epsilon_q25": 9.725868782379646,
+          "epsilon_q75": 9.725868782379646,
+          "epsilon_max": 9.725868782379646,
+          "fraction_over_target": 0.0,
+          "charges_median": 19.0,
+          "charges_max": 19
+        }
+      }
+    },
+    "dbpedia": {
+      "pld_population": {
+        "slow": {
+          "n": 528,
+          "epsilon_median": 3.2517990439635747,
+          "epsilon_q25": 2.3987936672145076,
+          "epsilon_q75": 4.452734623229035,
+          "epsilon_max": 7.2960481020987595,
+          "fraction_over_target": 0.0,
+          "charges_median": 2.0,
+          "charges_max": 11
+        },
+        "medium": {
+          "n": 528,
+          "epsilon_median": 7.2960481020987595,
+          "epsilon_q25": 6.213737320923624,
+          "epsilon_q75": 8.647088107447118,
+          "epsilon_max": 12.517615337539203,
+          "fraction_over_target": 0.08901515151515152,
+          "charges_median": 11.0,
+          "charges_max": 30
+        },
+        "fast": {
+          "n": 544,
+          "epsilon_median": 14.328589026399996,
+          "epsilon_q25": 12.04066226503001,
+          "epsilon_q75": 18.583198998630973,
+          "epsilon_max": 25.77176690180356,
+          "fraction_over_target": 0.9246323529411765,
+          "charges_median": 38.0,
+          "charges_max": 100
+        }
+      },
+      "pld_fixed": {
+        "slow": {
+          "n": 528,
+          "epsilon_median": 9.725868782379646,
+          "epsilon_q25": 9.725868782379646,
+          "epsilon_q75": 9.725868782379646,
+          "epsilon_max": 9.725868782379646,
+          "fraction_over_target": 0.0,
+          "charges_median": 19.0,
+          "charges_max": 19
+        },
+        "medium": {
+          "n": 528,
+          "epsilon_median": 9.725868782379646,
+          "epsilon_q25": 9.725868782379646,
+          "epsilon_q75": 9.725868782379646,
+          "epsilon_max": 9.725868782379646,
+          "fraction_over_target": 0.0,
+          "charges_median": 19.0,
+          "charges_max": 19
+        },
+        "fast": {
+          "n": 544,
+          "epsilon_median": 9.725868782379646,
+          "epsilon_q25": 9.725868782379646,
+          "epsilon_q75": 9.725868782379646,
+          "epsilon_max": 9.725868782379646,
+          "fraction_over_target": 0.0,
+          "charges_median": 19.0,
+          "charges_max": 19
+        }
+      }
+    }
+  }
+}

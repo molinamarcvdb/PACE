@@ -1,0 +1,26 @@
+quantised sensitivity 1.0065 C; conversion offset at order 3 4.92; RDP limit 5.080
+
+Fixed counts: filter multiplier (order 3) and PLD multiplier at the same delta
+  20 charges  filter 1.4338  PLD 1.3448  variance ratio 0.8798
+  23 charges  filter 1.5128  PLD 1.4190  variance ratio 0.8798
+  28 charges  filter 1.6349  PLD 1.5332  variance ratio 0.8795
+  40 charges  filter 1.8935  PLD 1.7740  variance ratio 0.8778
+
+40 charges at printed 1.89 (1.8900): eps 10.02 at order 3, 9.97 at the best real order 3.21, 9.18 under PLD
+
+40 charges at exact (1.8935): eps 10.00 at order 3, 9.94 at the best real order 3.21, 9.16 under PLD
+
+q = 1, 40 charges: multiplier 3.46 at order 3
+  best order 4: multiplier 3.44
+
+Section 4 and Table 2 operating point (PLD, delta 1e-5, sigma 1.324)
+  16 charges, hidden sample (q 0.5): eps 8.87
+  19 charges, hidden sample (q 0.5): eps 9.73
+  20 charges, hidden sample (q 0.5): eps 10.00
+   9 inclusions, revealed participation (Table 2, R3): eps 11.67
+  10 inclusions, revealed participation (Table 2, R3): eps 12.47
+  13 inclusions, revealed participation (Table 2, R3): eps 14.72
+
+Section 7.2 enforced audit (sigma 1.324, q 0.5, v2 filter at delta 7.9e-6)
+  16 charges: eps 9.86 under the filter, 8.99 under PLD at the same delta
+  17 charges: eps 10.17 under the filter, 9.28 under PLD at the same delta

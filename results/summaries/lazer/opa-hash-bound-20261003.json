@@ -1,0 +1,398 @@
+{
+  "scope": "OPALWR arithmetic/share commitments/exact finite SHAKE lookup; teaching profile",
+  "complete_input_validity": false,
+  "missing_constraints": [
+    "approved commitment/LWR/proof parameters and authenticated key generation",
+    "joint extraction/simulation required by the active OPA reduction"
+  ],
+  "upstream_revision": "10eafeca4cd53ff4fc54193dce904dbd0026fefd",
+  "profile_digest": "00b52cdfb908ff96c3602a142c461f3b06ea8e71cee29e1010a410c7291b1802",
+  "ring_degree": 64,
+  "proof_modulus": 27105925,
+  "rows": 75,
+  "binary_columns": 1814,
+  "setup": {
+    "q": 257,
+    "p": 17,
+    "matrix": [
+      [
+        23,
+        7
+      ],
+      [
+        11,
+        17
+      ]
+    ],
+    "M": 2,
+    "B": 2,
+    "N_max": 2,
+    "threshold": 2,
+    "committee_size": 3,
+    "hash": "pace-opalwr-hash-mask-shake256-v1"
+  },
+  "commitment": {
+    "key_digest": "b2cec9358d8bcf3020305eadd0f7f2b0c8608a32362436a5e3daa0fce95293ea",
+    "modulus": 65537,
+    "rows": 2,
+    "opening_bits": 128,
+    "approved_binding_security": false,
+    "key_generation": "fixed PUBLIC teaching fixture, not authenticated production setup"
+  },
+  "generator_policy": "binary partitions remain in Ajtai; no BDLOP binary constraints",
+  "exact_concrete_hash_relation": true,
+  "hash_lookup": {
+    "function": "pace-opalwr-hash-mask-shake256-v1",
+    "q": 257,
+    "p": 17,
+    "dimension": 2,
+    "entries": 257,
+    "method": "exact one-hot enumeration; verifier-derived public table",
+    "security_sized_seedspace": false,
+    "table_sha256": "5512a6a494db85130709d01bd8451ac4c38e13419bb67c914b5ac9dc01187d42"
+  },
+  "header_sha256": "333c719373fd42ada8518fce893b601695619ca25b2a5b033e40152a21f53992",
+  "specification_sha256": "ea6b32001d0836a3c97d566f835c3cf523609aede691c3270b57ffe1e9468736",
+  "generator_sha256": "c0c418dc69721010dd0e57e52f4ec16dd5ccce0e340454b0c37934248008762c",
+  "repetitions": 3,
+  "valid_acceptances": 3,
+  "tampered_proof_rejections": 30,
+  "valid_recipient_openings": 9,
+  "signed_bad_delivery_rejections": 9,
+  "replay_rejections": 3,
+  "worker_failures": 0,
+  "median_prove_ms": 3496.5923599665985,
+  "median_valid_verify_ms": 2929.3049179250374,
+  "trials": [
+    {
+      "proof_bytes": 336537,
+      "prove_ms": 3496.5923599665985,
+      "checks": {
+        "valid": {
+          "accepted": true,
+          "reason": "native_verifier_accepted",
+          "verify_ms": 2929.3049179250374
+        },
+        "changed_label": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2981.3311770558357
+        },
+        "changed_upload_id": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2953.612600103952
+        },
+        "changed_metadata": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2943.7233209609985
+        },
+        "changed_masked_input": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2956.695424974896
+        },
+        "changed_proof_byte": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2939.233778975904
+        },
+        "truncated_proof": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 447.71386904176325
+        },
+        "appended_proof_byte": {
+          "accepted": false,
+          "reason": "noncanonical_proof_length",
+          "verify_ms": 2942.021462949924
+        },
+        "empty_proof": {
+          "accepted": false,
+          "reason": "empty_proof",
+          "verify_ms": 0.0
+        },
+        "changed_commitment": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2932.2427990846336
+        },
+        "reordered_commitments": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2925.974400015548
+        }
+      },
+      "opening_checks": {
+        "valid_all_recipients": {
+          "checked": true,
+          "recipients": 3
+        },
+        "signed_wrong_share": {
+          "checked": true,
+          "reason": "commitment_mismatch"
+        },
+        "signed_wrong_opening": {
+          "checked": true,
+          "reason": "commitment_mismatch"
+        },
+        "signed_swapped_envelopes": {
+          "checked": true,
+          "reason": "aead_rejected"
+        },
+        "replay": {
+          "checked": true,
+          "reason": "duplicate_id"
+        }
+      },
+      "hash_relation_checks": {
+        "wrong_mask:0": {
+          "verify": {
+            "accepted": false,
+            "reason": "native_verifier_rejected",
+            "verify_ms": 2923.987117013894
+          },
+          "forged_proof_bytes": 336506,
+          "forged_prove_ms": 3719.2695789271966,
+          "legacy_rows_satisfied": true,
+          "full_relation_violated": true,
+          "prover_omitted_rows": 1
+        },
+        "wrong_mask:1": {
+          "verify": {
+            "accepted": false,
+            "reason": "native_verifier_rejected",
+            "verify_ms": 2897.213645046577
+          },
+          "forged_proof_bytes": 336566,
+          "forged_prove_ms": 3471.98573499918,
+          "legacy_rows_satisfied": true,
+          "full_relation_violated": true,
+          "prover_omitted_rows": 1
+        }
+      }
+    },
+    {
+      "proof_bytes": 336428,
+      "prove_ms": 3472.2244839649647,
+      "checks": {
+        "valid": {
+          "accepted": true,
+          "reason": "native_verifier_accepted",
+          "verify_ms": 2938.1511870305985
+        },
+        "changed_label": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2976.9429770531133
+        },
+        "changed_upload_id": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2929.747230024077
+        },
+        "changed_metadata": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2939.2362689832225
+        },
+        "changed_masked_input": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2940.2753839967772
+        },
+        "changed_proof_byte": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2936.7435319582
+        },
+        "truncated_proof": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 507.3245429666713
+        },
+        "appended_proof_byte": {
+          "accepted": false,
+          "reason": "noncanonical_proof_length",
+          "verify_ms": 3113.910984946415
+        },
+        "empty_proof": {
+          "accepted": false,
+          "reason": "empty_proof",
+          "verify_ms": 0.0
+        },
+        "changed_commitment": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2903.938979958184
+        },
+        "reordered_commitments": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2901.6168150119483
+        }
+      },
+      "opening_checks": {
+        "valid_all_recipients": {
+          "checked": true,
+          "recipients": 3
+        },
+        "signed_wrong_share": {
+          "checked": true,
+          "reason": "commitment_mismatch"
+        },
+        "signed_wrong_opening": {
+          "checked": true,
+          "reason": "commitment_mismatch"
+        },
+        "signed_swapped_envelopes": {
+          "checked": true,
+          "reason": "aead_rejected"
+        },
+        "replay": {
+          "checked": true,
+          "reason": "duplicate_id"
+        }
+      },
+      "hash_relation_checks": {
+        "wrong_mask:0": {
+          "verify": {
+            "accepted": false,
+            "reason": "native_verifier_rejected",
+            "verify_ms": 2931.967223994434
+          },
+          "forged_proof_bytes": 336536,
+          "forged_prove_ms": 4001.992856967263,
+          "legacy_rows_satisfied": true,
+          "full_relation_violated": true,
+          "prover_omitted_rows": 1
+        },
+        "wrong_mask:1": {
+          "verify": {
+            "accepted": false,
+            "reason": "native_verifier_rejected",
+            "verify_ms": 3085.2779879933223
+          },
+          "forged_proof_bytes": 336527,
+          "forged_prove_ms": 3475.101521005854,
+          "legacy_rows_satisfied": true,
+          "full_relation_violated": true,
+          "prover_omitted_rows": 1
+        }
+      }
+    },
+    {
+      "proof_bytes": 336576,
+      "prove_ms": 3683.3217450184748,
+      "checks": {
+        "valid": {
+          "accepted": true,
+          "reason": "native_verifier_accepted",
+          "verify_ms": 2904.2174250353128
+        },
+        "changed_label": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2899.954092106782
+        },
+        "changed_upload_id": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 3196.3830899912864
+        },
+        "changed_metadata": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2937.678990070708
+        },
+        "changed_masked_input": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2942.7234519971535
+        },
+        "changed_proof_byte": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2940.322130918503
+        },
+        "truncated_proof": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 445.2478520106524
+        },
+        "appended_proof_byte": {
+          "accepted": false,
+          "reason": "noncanonical_proof_length",
+          "verify_ms": 2943.9316790085286
+        },
+        "empty_proof": {
+          "accepted": false,
+          "reason": "empty_proof",
+          "verify_ms": 0.0
+        },
+        "changed_commitment": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2940.52449404262
+        },
+        "reordered_commitments": {
+          "accepted": false,
+          "reason": "native_verifier_rejected",
+          "verify_ms": 2933.958292938769
+        }
+      },
+      "opening_checks": {
+        "valid_all_recipients": {
+          "checked": true,
+          "recipients": 3
+        },
+        "signed_wrong_share": {
+          "checked": true,
+          "reason": "commitment_mismatch"
+        },
+        "signed_wrong_opening": {
+          "checked": true,
+          "reason": "commitment_mismatch"
+        },
+        "signed_swapped_envelopes": {
+          "checked": true,
+          "reason": "aead_rejected"
+        },
+        "replay": {
+          "checked": true,
+          "reason": "duplicate_id"
+        }
+      },
+      "hash_relation_checks": {
+        "wrong_mask:0": {
+          "verify": {
+            "accepted": false,
+            "reason": "native_verifier_rejected",
+            "verify_ms": 2917.664877953939
+          },
+          "forged_proof_bytes": 336615,
+          "forged_prove_ms": 3624.321290059015,
+          "legacy_rows_satisfied": true,
+          "full_relation_violated": true,
+          "prover_omitted_rows": 1
+        },
+        "wrong_mask:1": {
+          "verify": {
+            "accepted": false,
+            "reason": "native_verifier_rejected",
+            "verify_ms": 2893.789469031617
+          },
+          "forged_proof_bytes": 336551,
+          "forged_prove_ms": 4312.235697056167,
+          "legacy_rows_satisfied": true,
+          "full_relation_violated": true,
+          "prover_omitted_rows": 1
+        }
+      }
+    }
+  ],
+  "hash_relation_attack_rejections": 6,
+  "hash_attack_method": "native proofs for incorrect h with one hash-output row omitted; full verifier",
+  "median_hash_attack_verify_ms": 2920.8259974839166
+}

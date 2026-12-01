@@ -1,0 +1,35 @@
+{
+ "estimator_commit": "195e1c50af8e8d576ac1fde10c108ed0ac6f42ff",
+ "q": "340282366920938463463374607431767867393",
+ "profiles": [
+  {
+   "profile": "pace128-ring-large-m24",
+   "n": 8192,
+   "log2_p": 105.01,
+   "samples": 131072,
+   "usvp_coresvp": 316.8,
+   "bdd_coresvp": 317.1,
+   "dual_hybrid_coresvp": 333.5,
+   "min_bits": 316.8
+  },
+  {
+   "profile": "pace128-ring-large",
+   "n": 8192,
+   "log2_p": 97.01,
+   "samples": 131072,
+   "usvp_coresvp": 386.0,
+   "bdd_coresvp": 386.2,
+   "min_bits": 386.0
+  },
+  {
+   "profile": "ring4096-at-d2^20-m24 (rejected)",
+   "n": 4096,
+   "log2_p": 105.01,
+   "samples": 65536,
+   "usvp_coresvp": 125.3,
+   "bdd_coresvp": 125.3,
+   "dual_hybrid_coresvp": 133.5,
+   "min_bits": 125.3
+  }
+ ]
+}

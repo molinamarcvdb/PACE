@@ -1,0 +1,105 @@
+diff --git a/python/lazer_cffi_build.py b/python/lazer_cffi_build.py
+index 0bd8930..3a2469f 100644
+--- a/python/lazer_cffi_build.py
++++ b/python/lazer_cffi_build.py
+@@ -359,7 +359,7 @@ void coder_enc_begin (coder_state_t state, uint8_t *out);
+ void coder_dec_begin (coder_state_t state, const uint8_t *in);
+ void coder_enc_end (coder_state_t state);
+ int coder_dec_end (coder_state_t state);
+-unsigned int coder_get_offset (coder_state_t state);
++size_t coder_get_offset (coder_state_t state);
+ void coder_enc_urandom (coder_state_t state, const intvec_t v, const int_t m,
+                         unsigned int mbits);
+ void coder_enc_urandom2 (coder_state_t state, poly_t v, const int_t m,
+diff --git a/src/coder.c b/src/coder.c
+index eff3448..6be8e1f 100644
+--- a/src/coder.c
++++ b/src/coder.c
+@@ -28,10 +28,10 @@ coder_dec_begin (coder_state_t state, const uint8_t *in)
+   state->bit_off = 0;
+ }
+ 
+-unsigned int
++size_t
+ coder_get_offset (coder_state_t state)
+ {
+-  return (state->byte_off << 3) + state->bit_off;
++  return ((size_t)state->byte_off << 3) + state->bit_off;
+ }
+ 
+ void
+diff --git a/src/lazer-in2.h b/src/lazer-in2.h
+index e15728a..797f605 100644
+--- a/src/lazer-in2.h
++++ b/src/lazer-in2.h
+@@ -1368,7 +1368,7 @@ void coder_enc_begin (coder_state_t state, uint8_t *out);
+ void coder_dec_begin (coder_state_t state, const uint8_t *in);
+ void coder_enc_end (coder_state_t state);
+ int coder_dec_end (coder_state_t state);
+-unsigned int coder_get_offset (coder_state_t state);
++size_t coder_get_offset (coder_state_t state);
+ void coder_enc_urandom (coder_state_t state, const intvec_t v, const int_t m,
+                         unsigned int mbits);
+ void coder_enc_bytes (coder_state_t state, const uint8_t *bytes,
+diff --git a/src/lin-proofs.c b/src/lin-proofs.c
+index 7b44b42..a5dbdbe 100644
+--- a/src/lin-proofs.c
++++ b/src/lin-proofs.c
+@@ -3840,7 +3840,7 @@ __lnp_hash_statement_arp (__lnp_state_t state)
+   const unsigned int l = tbox->l;
+   const unsigned int nprime = params->nprime;
+   const size_t buflen
+-      = CEIL ((m1 * nprime + l * nprime + nprime) * d * log2q, 8) + 1;
++      = CEIL ((size_t) (m1 * nprime + l * nprime + nprime) * d * log2q, 8) + 1;
+   shake128_state_t hstate;
+   coder_state_t cstate;
+   size_t len;
+diff --git a/src/lnp.c b/src/lnp.c
+index 2c909e5..e897d1d 100644
+--- a/src/lnp.c
++++ b/src/lnp.c
+@@ -128,7 +128,7 @@ _lnp_hash_statement_quadeqs (_lnp_state_t state)
+   const unsigned int n = 2 * (m1 + l);
+   const unsigned int lambda = params->quad_eval->lambda;
+   const size_t buflen
+-      = CEIL ((((n * n - n) / 2 + n) + (n) + (1)) * d * log2q, 8) + 1;
++      = CEIL ((size_t) (((n * n - n) / 2 + n) + (n) + (1)) * d * log2q, 8) + 1;
+   unsigned int i;
+   shake128_state_t hstate;
+   coder_state_t cstate;
+@@ -191,7 +191,7 @@ _lnp_hash_statement_evaleqs (_lnp_state_t state)
+   const unsigned int l = tbox->l;
+   const unsigned int n = 2 * (m1 + l);
+   const size_t buflen
+-      = CEIL ((((n * n - n) / 2 + n) + (n) + (1)) * d * log2q, 8) + 1;
++      = CEIL ((size_t) (((n * n - n) / 2 + n) + (n) + (1)) * d * log2q, 8) + 1;
+   unsigned int i;
+   shake128_state_t hstate;
+   coder_state_t cstate;
+@@ -265,7 +265,7 @@ _lnp_hash_statement_l2 (_lnp_state_t state)
+   for (i = 0; i < Z; i++)
+     nelems = MAX (nelems, n[i]);
+ 
+-  buflen = CEIL ((nelems * m1 + nelems * l + nelems) * d * log2q, 8) + 1;
++  buflen = CEIL ((size_t) (nelems * m1 + nelems * l + nelems) * d * log2q, 8) + 1;
+   buf = _alloc (buflen);
+ 
+   shake128_init (hstate);
+@@ -317,7 +317,7 @@ _lnp_hash_statement_bin (_lnp_state_t state)
+   const unsigned int l = tbox->l;
+   const unsigned int nbin = params->nbin;
+   const size_t buflen
+-      = CEIL ((m1 * nbin + l * nbin + nbin) * d * log2q, 8) + 1;
++      = CEIL ((size_t) (m1 * nbin + l * nbin + nbin) * d * log2q, 8) + 1;
+   shake128_state_t hstate;
+   coder_state_t cstate;
+   size_t len;
+@@ -369,7 +369,7 @@ _lnp_hash_statement_arp (_lnp_state_t state)
+   const unsigned int l = tbox->l;
+   const unsigned int nprime = params->nprime;
+   const size_t buflen
+-      = CEIL ((m1 * nprime + l * nprime + nprime) * d * log2q, 8) + 1;
++      = CEIL ((size_t) (m1 * nprime + l * nprime + nprime) * d * log2q, 8) + 1;
+   shake128_state_t hstate;
+   coder_state_t cstate;
+   size_t len;

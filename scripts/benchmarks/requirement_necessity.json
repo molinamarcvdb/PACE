@@ -1,0 +1,70 @@
+{
+  "operating_point": {
+    "q": 0.5,
+    "delta": 1e-05,
+    "eps_max": 10.0,
+    "population_horizon": 20
+  },
+  "base": {
+    "sigma_calibrated": 1.3243163585662838,
+    "sigma": 1.324,
+    "ledger_max_charges": 19,
+    "eps_at_ledger_max": 9.729300013627046
+  },
+  "R1_replay": [
+    {
+      "replays": 1,
+      "eps": 10.183875430043212
+    },
+    {
+      "replays": 4,
+      "eps": 12.138539266669492
+    },
+    {
+      "replays": 19,
+      "eps": 21.60271683207557
+    }
+  ],
+  "R2_noise": {
+    "known_noise_eps": "inf",
+    "calibrated_to_all_members": {
+      "m": 8,
+      "h_min": 6,
+      "sigma_effective": 1.1466176346105967,
+      "eps_at_ledger_max": 11.983757255187333
+    }
+  },
+  "R3_sampling": {
+    "eps_one_charge_hidden": 2.399617100257485,
+    "eps_one_inclusion_revealed": 3.1720464556482875,
+    "hidden_max_eligible_buffers": 19,
+    "hidden_expected_contributions": 9.5,
+    "revealed_max_contributions": 7,
+    "eligible_buffers_ledger_max": {
+      "median": {
+        "inclusions": 9,
+        "eps_revealed": 11.671301934720066,
+        "sigma_needed_revealed": 1.4996684074401854
+      },
+      "p95": {
+        "inclusions": 13,
+        "eps_revealed": 14.723494594736952,
+        "sigma_needed_revealed": 1.8023801326751712
+      }
+    }
+  },
+  "R4_charge_after_open": [
+    {
+      "extra_releases": 1,
+      "eps": 10.003339919684079
+    },
+    {
+      "extra_releases": 3,
+      "eps": 10.53713856502835
+    },
+    {
+      "extra_releases": 5,
+      "eps": 11.05401438282226
+    }
+  ]
+}

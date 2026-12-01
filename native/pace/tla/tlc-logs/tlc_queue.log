@@ -1,0 +1,16 @@
+=== 2026-11-30 18:55:58 start core_m4
+=== 2026-11-30 18:55:59 end core_m4 exit=0 : Model checking completed. No error has been found. 6133 states generated, 864 distinct states found, 0 states left on queue. 
+=== 2026-11-30 18:55:59 start core_m4_handoff
+=== 2026-11-30 18:56:00 end core_m4_handoff exit=0 : Model checking completed. No error has been found. 14159 states generated, 2118 distinct states found, 0 states left on queue. 
+=== 2026-11-30 18:56:00 start core_overbound
+=== 2026-11-30 18:56:01 end core_overbound exit=0 : Error: Invariant OneRecordPerState is violated. Error: The behavior up to this point is: 29 states generated, 12 distinct states found, 0 states left on queue. 
+=== 2026-11-30 18:56:01 start tp_m4_s1
+=== 2026-11-30 18:56:02 end tp_m4_s1 exit=0 : Error: TLC threw an unexpected exception. Error: The behavior up to this point is: Error: The error occurred when TLC was evaluating the nested 
+=== 2026-11-30 18:56:02 start tp_rollback_lit
+=== 2026-11-30 18:56:02 end tp_rollback_lit exit=0 : Error: TLC threw an unexpected exception. Error: The behavior up to this point is: Error: The error occurred when TLC was evaluating the nested 
+=== 2026-11-30 18:56:02 start tp_reack_lit
+=== 2026-11-30 18:56:03 end tp_reack_lit exit=0 : Error: TLC threw an unexpected exception. Error: The behavior up to this point is: Error: The error occurred when TLC was evaluating the nested 
+=== 2026-11-30 18:56:03 start tp_overbound
+=== 2026-11-30 18:56:04 end tp_overbound exit=0 : Error: TLC threw an unexpected exception. Error: The behavior up to this point is: Error: The error occurred when TLC was evaluating the nested 
+=== 2026-11-30 18:56:04 start tp_m4_viewchange
+=== 2026-11-30 18:56:05 end tp_m4_viewchange exit=0 : Error: TLC threw an unexpected exception. Error: The behavior up to this point is: Error: The error occurred when TLC was evaluating the nested 

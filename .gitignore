@@ -1,0 +1,14 @@
+native/pace/target/
+__pycache__/
+*.pyc
+.venv/
+/data/
+/figures/
+# Unpacked by scripts/unpack_results.sh from results/runs/*.tar.gz
+/results/emnist/
+/results/ablations/
+/results/rust_in_the_loop/
+/results/mobilenet/
+/results/gemma/
+/results/audit/
+/results/overnight-20261130/
